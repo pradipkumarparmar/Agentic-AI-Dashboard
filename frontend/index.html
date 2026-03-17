@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Agentic Studio | V2</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Modern web-fonts: Inter for UI, Outfit for Headers, Fira Code for Thoughts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons for premium lightweight SVG icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    
+    <!-- Animated background gradient layer -->
+    <div class="bg-mesh"></div>
+
+    <div class="app-container">
+        
+        <!-- Mobile Header wrapper (shows only on little screens) -->
+        <header class="mobile-header">
+            <button id="menu-toggle" class="icon-btn" aria-label="Toggle Menu">
+                <i class="ph ph-list"></i>
+            </button>
+            <div class="logo-inline">
+                <i class="ph-fill ph-planet"></i>
+                <span>Agentic Studio</span>
+            </div>
+            <button id="new-chat-mobile" class="icon-btn" aria-label="New Chat">
+                <i class="ph ph-plus"></i>
+            </button>
+        </header>
+
+        <!-- Sidebar (Desktop default, Off-canvas on Mobile) -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-inner">
+                <button id="close-menu" class="icon-btn mobile-only close-btn" aria-label="Close Menu">
+                    <i class="ph ph-x"></i>
+                </button>
+                
+                <div class="logo desktop-only">
+                    <div class="logo-icon-wrapper">
+                        <i class="ph-fill ph-planet"></i>
+                    </div>
+                    <span>Agentic Studio</span>
+                </div>
+
+                <div class="nav-section">
+                    <button class="action-btn primary full-width" id="new-chat-desktop">
+                        <i class="ph ph-plus"></i>
+                        New Conversation
+                    </button>
+                </div>
+
+                <div class="nav-section flex-grow">
+                    <span class="nav-label">Engine Configuration</span>
+                    <div class="config-card">
+                        <div class="config-row">
+                            <i class="ph-fill ph-cpu"></i>
+                            <div class="config-text">
+                                <strong>Model</strong>
+                                <span>gemini-2.5-flash</span>
+                            </div>
+                        </div>
+                        <div class="config-row">
+                            <i class="ph-fill ph-wrench"></i>
+                            <div class="config-text">
+                                <strong>Tools Active</strong>
+                                <span>Weather, Web Search</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-footer">
+                    <div class="user-profile">
+                        <div class="avatar-small">
+                            <i class="ph-fill ph-user"></i>
+                        </div>
+                        <div class="user-details">
+                            <strong>Local Developer</strong>
+                            <span>Agent_From_Scratch</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-container">
+            
+            <!-- Dynamic Welcome Screen (Hides when chatting) -->
+            <div class="welcome-screen" id="welcome-screen">
+                <div class="hero-icon">
+                    <i class="ph-fill ph-sparkle"></i>
+                </div>
+                <h1>Greetings. How can I assist?</h1>
+                <p>I am connected to the live internet via smolagents. Ask me about the news or the weather!</p>
+                
+                <div class="suggestion-grid">
+                    <button class="suggestion-card" onclick="document.getElementById('prompt-input').value = 'What is the weather like in Paris right now?';">
+                        <i class="ph ph-cloud-sun"></i>
+                        <span>Check the weather in Paris</span>
+                    </button>
+                    <button class="suggestion-card" onclick="document.getElementById('prompt-input').value = 'Who won the Super Bowl in 2024?';">
+                        <i class="ph ph-trophy"></i>
+                        <span>Look up 2024 Super Bowl</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Messages Area (Scrollable) -->
+            <div class="messages-area" id="messages-area" style="display: none;">
+                <!-- Messages injected here -->
+            </div>
+
+            <!-- Input Area Fixed at Bottom -->
+            <div class="input-container-wrapper">
+                <div class="input-container">
+                    <form id="chat-form">
+                        <input type="text" id="prompt-input" placeholder="Message the Agent..." autocomplete="off">
+                        <button type="submit" id="send-button" disabled>
+                            <i class="ph-fill ph-paper-plane-right"></i>
+                        </button>
+                    </form>
+                    <div class="disclaimer">
+                        Agentic Studio can make mistakes. Consider verifying important information.
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Background dim overlay for mobile menu -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
